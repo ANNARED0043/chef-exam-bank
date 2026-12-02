@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="初级中式面点师随机练习、分类浏览与错题复习题库">
+  <meta name="theme-color" content="#a62d28">
+  <title>面点研习所｜初级中式面点师题库</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="返回首页">
+        <span class="brand-mark">面</span>
+        <span><strong>面点研习所</strong><small>初级中式面点师题库</small></span>
+      </a>
+      <button class="mobile-menu" type="button" aria-label="打开目录" aria-expanded="false">目录</button>
+      <nav class="main-nav" aria-label="主目录">
+        <a href="#home" data-view="home" class="active">总览</a>
+        <a href="#bank" data-view="bank">题库目录</a>
+        <a href="#practice" data-view="practice">随机练习</a>
+        <a href="#mistakes" data-view="mistakes">错题本 <span id="navMistakeCount" class="nav-count">0</span></a>
+      </nav>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <section id="homeView" class="view active" aria-labelledby="homeTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">中式面点 · 考前自测</p>
+            <h1 id="homeTitle">每一道题，<br><em>都练到心里有数。</em></h1>
+            <p class="hero-lead">从 9 份考试资料自动整理，支持按章节浏览、随机抽题与错题回炉。进度只保存在你的浏览器中。</p>
+            <div class="hero-actions">
+              <button class="button primary" type="button" data-start-quick>开始 20 题练习</button>
+              <a class="button ghost" href="#bank">浏览全部题目</a>
+            </div>
+          </div>
+          <div class="hero-card" aria-label="题库数据概览">
+            <div class="steam steam-one"></div><div class="steam steam-two"></div>
+            <div class="bowl"><span>习</span></div>
+            <p>今日宜：温故知新</p>
+          </div>
+        </div>
+
+        <div id="statsGrid" class="stats-grid" aria-live="polite"></div>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div><p class="eyebrow">知识目录</p><h2>按章节稳步复习</h2></div>
+            <a href="#bank">查看完整题库</a>
+          </div>
+          <div id="categoryCards" class="category-grid"></div>
+        </section>
+
+        <section class="review-banner">
+          <div><p class="eyebrow">错题回炉</p><h2>把不确定，变成确定。</h2><p id="reviewMessage">答错的题会自动收进错题本，随时再次练习。</p></div>
+          <button class="button light" type="button" data-review-mistakes>复习错题</button>
+        </section>
+      </section>
+
+      <section id="bankView" class="view" aria-labelledby="bankTitle">
+        <div class="page-heading"><div><p class="eyebrow">题库目录</p><h1 id="bankTitle">逐题浏览</h1></div><p id="bankCount"></p></div>
+        <div class="bank-layout">
+          <aside class="filters" aria-label="题库筛选">
+            <label>搜索题目<input id="searchInput" type="search" placeholder="输入关键词"></label>
+            <label>知识分类<select id="categoryFilter"><option value="all">全部分类</option></select></label>
+            <label>题型<select id="typeFilter"><option value="all">全部题型</option><option value="single">单选题</option><option value="judge">判断题</option></select></label>
+            <label>来源试卷<select id="sourceFilter"><option value="all">全部试卷</option></select></label>
+            <button id="startFiltered" class="button primary full" type="button">用筛选结果练习</button>
+          </aside>
+          <div id="questionList" class="question-list"></div>
+        </div>
+      </section>
+
+      <section id="setupView" class="view" aria-labelledby="practiceTitle">
+        <div class="setup-wrap">
+          <div class="page-heading compact"><div><p class="eyebrow">随机练习</p><h1 id="practiceTitle">定制一组练习</h1></div></div>
+          <form id="practiceForm" class="setup-card">
+            <fieldset><legend>练习题数</legend><div class="choice-row" id="countChoices">
+              <label><input type="radio" name="count" value="10"><span>10 题</span></label>
+              <label><input type="radio" name="count" value="20" checked><span>20 题</span></label>
+              <label><input type="radio" name="count" value="50"><span>50 题</span></label>
+              <label><input type="radio" name="count" value="all"><span>全部</span></label>
+            </div></fieldset>
+            <fieldset><legend>题型范围</legend><div class="choice-row">
+              <label><input type="radio" name="practiceType" value="all" checked><span>全部题型</span></label>
+              <label><input type="radio" name="practiceType" value="single"><span>单选题</span></label>
+              <label><input type="radio" name="practiceType" value="judge"><span>判断题</span></label>
+            </div></fieldset>
+            <label class="select-label">知识分类<select id="practiceCategory"><option value="all">全部分类</option></select></label>
+            <button class="button primary full large" type="submit">开始随机抽题</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="quizView" class="view" aria-live="polite">
+        <div id="quizRoot"></div>
+      </section>
+
+      <section id="mistakesView" class="view" aria-labelledby="mistakesTitle">
+        <div class="page-heading"><div><p class="eyebrow">错题回炉</p><h1 id="mistakesTitle">我的错题本</h1></div><button id="clearMistakes" class="text-button danger" type="button">清空错题</button></div>
+        <div id="mistakesContent"></div>
+      </section>
+    </main>
+
+    <footer><span>面点研习所</span><span>数据保存在本机浏览器 · 可离线复习</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data/questions.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
